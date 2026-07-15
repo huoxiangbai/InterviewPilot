@@ -57,8 +57,26 @@ const NEXT_PUBLIC_AUTH_ENABLED = normalizeBoolean(
   ),
 );
 
+const NEXT_PUBLIC_PRODUCT_MODE = firstNonEmpty(
+  process.env.NEXT_PUBLIC_PRODUCT_MODE,
+  process.env.DEEPTUTOR_PRODUCT_MODE,
+  SYSTEM_SETTINGS.product_mode,
+  "interviewpilot",
+).toLowerCase();
+
+const NEXT_PUBLIC_INTERVIEWPILOT_FEATURES = firstNonEmpty(
+  process.env.NEXT_PUBLIC_INTERVIEWPILOT_FEATURES,
+  SYSTEM_SETTINGS.interviewpilot_features
+    ? JSON.stringify(SYSTEM_SETTINGS.interviewpilot_features)
+    : "",
+  "{}",
+);
+
 process.env.NEXT_PUBLIC_API_BASE = NEXT_PUBLIC_API_BASE;
 process.env.NEXT_PUBLIC_AUTH_ENABLED = NEXT_PUBLIC_AUTH_ENABLED;
+process.env.NEXT_PUBLIC_PRODUCT_MODE = NEXT_PUBLIC_PRODUCT_MODE;
+process.env.NEXT_PUBLIC_INTERVIEWPILOT_FEATURES =
+  NEXT_PUBLIC_INTERVIEWPILOT_FEATURES;
 
 // Resolve the build-time application version from the single source of
 // truth at ``deeptutor/__version__.py``. The Python file is parsed with a
@@ -76,12 +94,19 @@ const APP_VERSION = (() => {
 })();
 
 const nextConfig = {
+  // Developers commonly alternate between localhost and 127.0.0.1. Without
+  // both origins Next 16 rejects the dev HMR connection, leaving client-side
+  // navigation feeling stale or unresponsive even though HTTP routes work.
+  allowedDevOrigins: ["localhost", "127.0.0.1"],
+
   // Expose the build-time version to the browser so the sidebar badge
   // can compare it against GitHub's latest release.
   env: {
     NEXT_PUBLIC_APP_VERSION: APP_VERSION,
     NEXT_PUBLIC_API_BASE,
     NEXT_PUBLIC_AUTH_ENABLED,
+    NEXT_PUBLIC_PRODUCT_MODE,
+    NEXT_PUBLIC_INTERVIEWPILOT_FEATURES,
   },
 
   // Standalone output: self-contained server.js + minimal node_modules
@@ -108,6 +133,10 @@ const nextConfig = {
 
   // Turbopack configuration (used when running `npm run dev:turbo`)
   turbopack: {
+    // Keep Next's package discovery inside this frontend. Developer machines
+    // may contain unrelated lockfiles higher in the home directory, which can
+    // otherwise make Turbopack infer an inaccessible workspace root.
+    root: __dirname,
     resolveAlias: {
       // Fix for mermaid's cytoscape dependency - use CJS version
       cytoscape: "cytoscape/dist/cytoscape.cjs.js",

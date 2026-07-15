@@ -1,0 +1,133 @@
+{
+  "run_id": "b002fb99f08148ae9c73addc5750a46d",
+  "ran_at": "2026-07-15T10:14:50.594115+00:00",
+  "provider": {
+    "binding": "openai",
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-v4-flash",
+    "api_key_present": true
+  },
+  "candidate_id": "live-deepseek-cd7b6d68cbe3",
+  "session_id": "601bea3565294319af3877024891cbc0",
+  "timings": {
+    "start_seconds": 15.143,
+    "first_answer_seconds": 51.471,
+    "follow_up_seconds": 86.221
+  },
+  "checks": [
+    {
+      "case": "missing_session",
+      "status": 404
+    },
+    {
+      "case": "candidate_update",
+      "status": 200,
+      "target_role": "Senior Java Backend Engineer"
+    },
+    {
+      "case": "session_create",
+      "status": 201,
+      "stage": "CREATED"
+    },
+    {
+      "case": "premature_result",
+      "status": 409
+    },
+    {
+      "case": "start_and_question",
+      "status": 200,
+      "events": [
+        "interview.session.started",
+        "interview.question.created"
+      ],
+      "question": "Describe the lifecycle of an object in the heap from allocation to collection in the G1 garbage collector. How does the G1 collector achieve concurrent compaction without stopping the application threads? What are the trade-offs involved?"
+    },
+    {
+      "case": "structured_evaluation",
+      "status": 200,
+      "stage": "WAITING_ANSWER",
+      "events": [
+        "interview.answer.received",
+        "interview.evaluation.completed",
+        "competency.updated",
+        "interview.follow_up.created"
+      ],
+      "evaluation_dimensions": [
+        "clarity",
+        "completeness",
+        "correctness",
+        "depth",
+        "practical_experience"
+      ]
+    },
+    {
+      "case": "duplicate_answer_idempotency",
+      "status": 200,
+      "idempotent_replay": true,
+      "evaluation_count": 1
+    },
+    {
+      "case": "follow_up",
+      "status": 200,
+      "question": "Describe the lifecycle of an object from allocation to collection in G1 step by step.",
+      "events": [
+        "interview.answer.received",
+        "interview.evaluation.completed",
+        "competency.updated",
+        "interview.session.completed"
+      ]
+    },
+    {
+      "case": "completed_result",
+      "status": 200,
+      "summary": "The candidate was asked to describe the G1 garbage collector's object lifecycle and concurrent compaction mechanism. Instead of providing a step-by-step explanation, the candidate focused on a general troubleshooting approach for GC pauses—emphasizing log analysis and parameter tuning. While this shows practical experience, it did not directly address the questions, indicating a gap in foundational G1 knowledge.",
+      "memory_write_completed": true
+    },
+    {
+      "case": "persistence_reload",
+      "question_count": 2,
+      "answer_count": 2,
+      "evaluation_count": 2,
+      "learning_event_count": 2
+    },
+    {
+      "case": "competency_update",
+      "count": 1,
+      "states": [
+        {
+          "id": "a4b77c08cb6c48b8849eac7b65ccd6d7",
+          "candidate_id": "live-deepseek-cd7b6d68cbe3",
+          "topic": "JVM Garbage Collection",
+          "category": "technical",
+          "mastery_score": 0.15,
+          "confidence": 0.4,
+          "evidence_count": 2,
+          "strengths": [],
+          "weaknesses": [
+            "Minor GC mainly reclaims the young generation after allocation pressure.",
+            "I would first distinguish the trigger from the collector name."
+          ],
+          "error_patterns": [
+            "concept_error"
+          ],
+          "event_ids": [
+            "a47ef36dcb534c58b76a0c50cf2c6b75",
+            "9be72f8dadce444cba66a447d5f40d26"
+          ],
+          "last_practiced_at": "2026-07-15T10:14:02.260013Z",
+          "next_review_at": "2026-07-16T10:14:02.260013Z",
+          "last_update_reason": "mastery 0.150 -> 0.150; latest=incorrect, event_confidence=1.00, evidence_count=2, repeated_topic_evidence=2, update_weight=0.45",
+          "version": 3
+        }
+      ]
+    },
+    {
+      "case": "deep_tutor_memory",
+      "interview_episode_entries": 1,
+      "learning_memory_entries": 1,
+      "interview_l2_entry_count": 5,
+      "profile_l3_entry_count": 2
+    }
+  ],
+  "passed": true
+}

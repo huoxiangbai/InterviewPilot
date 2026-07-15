@@ -17,6 +17,7 @@ import {
   type Lang,
   type SettingsCategory,
 } from "@/lib/settings-nav";
+import { PRODUCT_MODE } from "@/lib/product-surface";
 
 /**
  * Settings hub — the landing page of `/settings`.
@@ -69,6 +70,7 @@ export default function SettingsHub() {
   // quietly (non-admins get 403) → the block falls back to its blurb.
   const [network, setNetwork] = useState<NetworkPreview | null>(null);
   useEffect(() => {
+    if (PRODUCT_MODE === "interviewpilot") return;
     let cancelled = false;
     (async () => {
       try {
@@ -102,17 +104,17 @@ export default function SettingsHub() {
             })}
           </p>
         </div>
-        <button
+        {PRODUCT_MODE === "deeptutor" && <button
           type="button"
           onClick={startTour}
           className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)]/60 px-3 py-1.5 text-[12.5px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[var(--border)] hover:text-[var(--foreground)]"
         >
           <Rocket size={13} />
           {tr({ zh: "引导", en: "Tour" })}
-        </button>
+        </button>}
       </header>
 
-      <SettingsStatusPanel />
+      {PRODUCT_MODE === "deeptutor" && <SettingsStatusPanel />}
 
       <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {SETTINGS_CATEGORIES.map((category) => (

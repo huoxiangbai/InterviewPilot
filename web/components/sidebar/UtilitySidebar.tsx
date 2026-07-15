@@ -14,6 +14,7 @@ import {
   updateSessionTitle,
   type SessionSummary,
 } from "@/lib/session-api";
+import { PRODUCT_MODE } from "@/lib/product-surface";
 
 export default function UtilitySidebar() {
   const { t } = useTranslation();
@@ -83,7 +84,7 @@ export default function UtilitySidebar() {
 
   return (
     <SidebarShell
-      showSessions
+      showSessions={PRODUCT_MODE === "deeptutor"}
       sessions={sessions}
       activeSessionId={activeSessionId}
       loadingSessions={loadingSessions}
@@ -93,8 +94,8 @@ export default function UtilitySidebar() {
       onDeleteSession={handleDeleteSession}
       footerSlot={(collapsed) => (
         <>
-          <ProfileLink collapsed={collapsed} />
-          <AdminLink collapsed={collapsed} />
+          {PRODUCT_MODE === "deeptutor" && <ProfileLink collapsed={collapsed} />}
+          {PRODUCT_MODE === "deeptutor" && <AdminLink collapsed={collapsed} />}
           <LogoutButton collapsed={collapsed} />
         </>
       )}

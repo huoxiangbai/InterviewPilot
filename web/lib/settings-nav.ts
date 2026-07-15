@@ -24,6 +24,7 @@ import {
 
 import { ClaudeGlyph, CodexGlyph } from "@/components/agents/agent-icons";
 import type { ServiceName } from "@/components/settings/SettingsContext";
+import { PRODUCT_MODE } from "@/lib/product-surface";
 
 /**
  * Settings information architecture.
@@ -216,7 +217,7 @@ const AGENT_CHILDREN: SettingsLeaf[] = [
   },
 ];
 
-export const SETTINGS_CATEGORIES: SettingsCategory[] = [
+const DEEPTUTOR_SETTINGS_CATEGORIES: SettingsCategory[] = [
   {
     key: "appearance",
     label: { zh: "外观", en: "Appearance" },
@@ -285,6 +286,24 @@ export const SETTINGS_CATEGORIES: SettingsCategory[] = [
     href: "/settings/memory",
   },
 ];
+
+const INTERVIEWPILOT_SETTINGS_CATEGORIES: SettingsCategory[] = [
+  DEEPTUTOR_SETTINGS_CATEGORIES.find((category) => category.key === "appearance")!,
+  {
+    ...DEEPTUTOR_SETTINGS_CATEGORIES.find((category) => category.key === "models")!,
+    label: { zh: "面试语音", en: "Interview Voice" },
+    blurb: {
+      zh: "配置面试回答的语音输入与朗读。",
+      en: "Configure voice input and spoken interview feedback.",
+    },
+    children: MODEL_CHILDREN.filter((leaf) => leaf.key === "stt" || leaf.key === "tts"),
+  },
+];
+
+export const SETTINGS_CATEGORIES =
+  PRODUCT_MODE === "interviewpilot"
+    ? INTERVIEWPILOT_SETTINGS_CATEGORIES
+    : DEEPTUTOR_SETTINGS_CATEGORIES;
 
 export const SETTINGS_HUB_HREF = "/settings";
 const HUB_LABEL: Lang = { zh: "设置", en: "Settings" };

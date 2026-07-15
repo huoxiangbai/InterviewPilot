@@ -499,6 +499,51 @@ def read_quiz_entities() -> list[Entity]:
     return out
 
 
+def read_interview_entities() -> list[Entity]:
+    """Expose persisted interview sessions to the existing memory snapshot layer."""
+    sessions_dir = get_path_service().get_workspace_dir() / "interview" / "sessions"
+    if not sessions_dir.exists():
+        return []
+    out: list[Entity] = []
+    for path in sorted(sessions_dir.glob("*.json")):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        session_id = str(data.get("id") or path.stem)
+        questions = data.get("questions") or []
+        answers = data.get("answers") or []
+        summary = str(data.get("summary") or "")
+        content = "\n\n".join(
+            part
+            for part in (
+                f"**Target role**: {data.get('target_role')}" if data.get("target_role") else "",
+                f"**Topics**: {', '.join(data.get('topics') or [])}" if data.get("topics") else "",
+                f"**Questions asked**: {len(questions)}",
+                f"**Answers received**: {len(answers)}",
+                f"**Summary**: {summary}" if summary else "",
+            )
+            if part
+        )
+        out.append(
+            Entity(
+                id=session_id,
+                label=(
+                    f"{data.get('session_type', 'interview')} · {data.get('target_role', '')}"
+                ).strip(" ·"),
+                ts=_iso(data.get("completed_at") or data.get("started_at")),
+                content=content,
+                metadata={
+                    "candidate_id": data.get("candidate_id", ""),
+                    "stage": data.get("stage", ""),
+                    "difficulty": data.get("difficulty", ""),
+                },
+                fingerprint=_sha1(data.get("version"), questions, answers, summary),
+            )
+        )
+    return out
+
+
 # ── Dispatch ─────────────────────────────────────────────────────────
 
 
@@ -510,6 +555,7 @@ _READERS = {
     "kb": read_kb_entities,
     "chat": read_chat_entities,
     "quiz": read_quiz_entities,
+    "interview": read_interview_entities,
 }
 
 

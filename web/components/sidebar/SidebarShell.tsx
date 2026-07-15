@@ -6,22 +6,12 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { useAppShell } from "@/context/AppShellContext";
 import {
-  BookOpen,
   BookText,
-  Bot,
-  Brain,
   ChevronDown,
   Github,
-  HeartHandshake,
-  House,
-  LayoutGrid,
-  Library,
   Lock,
   PanelLeftClose,
   PanelLeftOpen,
-  PenLine,
-  Settings,
-  type LucideIcon,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import SessionList from "@/components/SessionList";
@@ -29,85 +19,15 @@ import { VersionBadge } from "@/components/sidebar/VersionBadge";
 import type { SessionSummary } from "@/lib/session-api";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { useCapabilityAccess } from "@/components/access/CapabilityAccessContext";
-import type { Capability } from "@/lib/capability-routes";
+import {
+  navigationFor,
+  isNavigationEntryActive,
+  PRODUCT_MODE,
+  PRODUCT_NAME,
+  type ProductNavEntry,
+} from "@/lib/product-surface";
 
-interface NavEntry {
-  href: string;
-  label: string;
-  icon: LucideIcon;
-  tooltipKey?: string;
-  /** Model capability this feature needs; locked when the user lacks it. */
-  requires?: Capability;
-}
-
-const PRIMARY_NAV: NavEntry[] = [
-  {
-    href: "/home",
-    label: "Home",
-    icon: House,
-    tooltipKey: "Home tooltip",
-    requires: "llm",
-  },
-  {
-    href: "/partners",
-    label: "Partners",
-    icon: HeartHandshake,
-    tooltipKey: "Partners tooltip",
-    requires: "llm",
-  },
-  {
-    // My Agents is its own top-level feature (pulled out of the Learning
-    // Space): connect a live local Claude Code / Codex to consult in chat,
-    // and manage imported agent conversations. Ungated — managing connections
-    // and imports needs no per-user model grant.
-    href: "/agents",
-    label: "My Agents",
-    icon: Bot,
-    tooltipKey: "Agents tooltip",
-  },
-  {
-    href: "/co-writer",
-    label: "Co-Writer",
-    icon: PenLine,
-    tooltipKey: "Co-Writer tooltip",
-    requires: "llm",
-  },
-  {
-    href: "/book",
-    label: "Book",
-    icon: Library,
-    tooltipKey: "Book tooltip",
-    requires: "llm",
-  },
-  {
-    href: "/space",
-    label: "Learning Space",
-    icon: LayoutGrid,
-    tooltipKey: "Space tooltip",
-  },
-];
-
-const SECONDARY_NAV: NavEntry[] = [
-  {
-    // Memory is its own top-level console (pulled out of the Learning Space):
-    // a place to inspect and curate the tutor's long-term memory, not a daily
-    // workspace. Never gated — memory has no per-user model requirement.
-    href: "/memory",
-    label: "Memory",
-    icon: Brain,
-    tooltipKey: "Memory tooltip",
-  },
-  {
-    // Knowledge Center sits just above Settings: it's a console for managing
-    // KBs and retrieval engines, not a daily workspace. Never gated — embedding
-    // / search are shared admin infrastructure, no per-user model grant needed.
-    href: "/knowledge",
-    label: "Knowledge Center",
-    icon: BookOpen,
-    tooltipKey: "Knowledge tooltip",
-  },
-  { href: "/settings", label: "Settings", icon: Settings },
-];
+const { primary: PRIMARY_NAV, secondary: SECONDARY_NAV } = navigationFor();
 const GITHUB_REPO_URL = "https://github.com/HKUDS/DeepTutor";
 const DOCS_URL = "https://deeptutor.info/";
 const RECENTS_COLLAPSED_KEY = "deeptutor.sidebar.recentsCollapsed";
@@ -148,7 +68,7 @@ export function SidebarShell({
   const { sidebarCollapsed: collapsed, setSidebarCollapsed: setCollapsed } =
     useAppShell();
 
-  const navLocked = (item: NavEntry) =>
+  const navLocked = (item: ProductNavEntry) =>
     item.requires ? !has(item.requires) : false;
   const lockedTooltip = t("Locked — contact your administrator to get access.");
   const renderedFooter =
@@ -193,12 +113,12 @@ export function SidebarShell({
         <div className="relative mb-2 flex h-9 w-9 items-center justify-center">
           <Link
             href="/"
-            aria-label="DeepTutor"
+            aria-label={PRODUCT_NAME}
             className="flex items-center justify-center transition-opacity duration-150 group-hover/sb:opacity-0"
           >
             <Image
               src="/logo.png"
-              alt="DeepTutor"
+              alt={PRODUCT_NAME}
               width={22}
               height={22}
               className="h-[22px] w-[22px] rounded-md"
@@ -216,7 +136,7 @@ export function SidebarShell({
         {/* Primary nav */}
         <nav className="mt-1 flex w-full flex-col items-center gap-1 px-1.5">
           {PRIMARY_NAV.map((item) => {
-            const active = pathname.startsWith(item.href);
+            const active = isNavigationEntryActive(item, pathname);
             const locked = navLocked(item);
             const description = locked
               ? lockedTooltip
@@ -276,7 +196,7 @@ export function SidebarShell({
         <div className="flex w-full flex-col items-center gap-1 px-1.5">
           <div className="my-1 h-px w-7 bg-[var(--border)]/40" />
           {SECONDARY_NAV.map((item) => {
-            const active = pathname.startsWith(item.href);
+            const active = isNavigationEntryActive(item, pathname);
             return (
               <Link
                 key={item.href}
@@ -293,7 +213,7 @@ export function SidebarShell({
             );
           })}
           {renderedFooter}
-          <a
+          {PRODUCT_MODE === "deeptutor" && <a
             href={DOCS_URL}
             target="_blank"
             rel="noreferrer noopener"
@@ -302,8 +222,8 @@ export function SidebarShell({
             className="mt-1 flex h-9 w-9 items-center justify-center rounded-xl text-[var(--muted-foreground)]/70 transition-colors hover:bg-[var(--background)]/50 hover:text-[var(--foreground)]"
           >
             <BookText size={15} strokeWidth={1.6} />
-          </a>
-          <a
+          </a>}
+          {PRODUCT_MODE === "deeptutor" && <a
             href={GITHUB_REPO_URL}
             target="_blank"
             rel="noreferrer noopener"
@@ -312,8 +232,8 @@ export function SidebarShell({
             className="flex h-9 w-9 items-center justify-center rounded-xl text-[var(--muted-foreground)]/70 transition-colors hover:bg-[var(--background)]/50 hover:text-[var(--foreground)]"
           >
             <Github size={15} strokeWidth={1.6} />
-          </a>
-          <VersionBadge collapsed />
+          </a>}
+          {PRODUCT_MODE === "deeptutor" && <VersionBadge collapsed />}
         </div>
       </aside>
     );
@@ -327,19 +247,25 @@ export function SidebarShell({
         <Link href="/" className="group flex items-center gap-1.5">
           <Image
             src="/logo.png"
-            alt="DeepTutor"
+            alt={PRODUCT_NAME}
             width={22}
             height={22}
             className="h-[22px] w-[22px] transition-transform duration-200 group-hover:scale-105"
           />
-          <Image
-            src="/banner.png"
-            alt="DeepTutor"
-            width={897}
-            height={236}
-            priority
-            className="h-[22px] w-auto transition-transform duration-200 group-hover:scale-105"
-          />
+          {PRODUCT_MODE === "interviewpilot" ? (
+            <span className="text-[15px] font-semibold tracking-tight text-[var(--foreground)]">
+              InterviewPilot
+            </span>
+          ) : (
+            <Image
+              src="/banner.png"
+              alt="DeepTutor"
+              width={897}
+              height={236}
+              priority
+              className="h-[22px] w-auto transition-transform duration-200 group-hover:scale-105"
+            />
+          )}
         </Link>
         <button
           onClick={() => setCollapsed(true)}
@@ -354,7 +280,7 @@ export function SidebarShell({
       <nav className="px-2 pt-1">
         <div className="space-y-px">
           {PRIMARY_NAV.map((item) => {
-            const active = pathname.startsWith(item.href);
+            const active = isNavigationEntryActive(item, pathname);
             const locked = navLocked(item);
             if (locked) {
               return (
@@ -450,7 +376,7 @@ export function SidebarShell({
       {/* Secondary nav + footer */}
       <div className="border-t border-[var(--border)]/40 px-2 py-2">
         {SECONDARY_NAV.map((item) => {
-          const active = pathname.startsWith(item.href);
+          const active = isNavigationEntryActive(item, pathname);
           return (
             <Link
               key={item.href}
@@ -467,7 +393,7 @@ export function SidebarShell({
           );
         })}
         {renderedFooter}
-        <div className="mt-0.5 flex items-center gap-0.5">
+        {PRODUCT_MODE === "deeptutor" && <div className="mt-0.5 flex items-center gap-0.5">
           <VersionBadge />
           <a
             href={DOCS_URL}
@@ -489,7 +415,7 @@ export function SidebarShell({
           >
             <Github size={13} strokeWidth={1.7} />
           </a>
-        </div>
+        </div>}
       </div>
     </aside>
   );

@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { PRODUCT_MODE } from "@/lib/product-surface";
 
 /**
  * Root page now redirects to /home.
@@ -15,6 +16,11 @@ export default function HomePage() {
     const sessionId = params.get("session");
     const capability = params.get("capability");
     const tools = params.getAll("tool");
+
+    if (PRODUCT_MODE === "interviewpilot") {
+      router.replace("/dashboard");
+      return;
+    }
 
     let target = sessionId ? `/home/${sessionId}` : "/home";
 

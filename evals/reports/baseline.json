@@ -1,0 +1,2273 @@
+{
+  "run": {
+    "git_commit": "3e3b9a6ecbfe8f921b34462cdb93b57f51d3552a",
+    "model": "recorded-agent-output",
+    "model_parameters": {
+      "temperature": 0.0
+    },
+    "seed": 42,
+    "prompt_versions": [
+      "interviewpilot-judge-v1"
+    ],
+    "dataset_version": "answer-evaluation-v1,interview-behavior-v1,memory-v1,rag-v1,tool-selection-v1",
+    "timestamp": "2026-07-15T11:16:54.778349+00:00",
+    "prediction_source": "versioned-recorded-baseline"
+  },
+  "total_cases": 90,
+  "passed": 89,
+  "failed": 1,
+  "score": 0.9808,
+  "score_by_category": {
+    "answer_evaluation": {
+      "total": 20,
+      "passed": 20,
+      "score": 0.971
+    },
+    "interview_behavior": {
+      "total": 20,
+      "passed": 20,
+      "score": 0.9725
+    },
+    "memory": {
+      "total": 15,
+      "passed": 15,
+      "score": 1.0
+    },
+    "rag": {
+      "total": 15,
+      "passed": 14,
+      "score": 0.96
+    },
+    "tool_selection": {
+      "total": 20,
+      "passed": 20,
+      "score": 1.0
+    }
+  },
+  "failed_cases": [
+    "rag-015"
+  ],
+  "cases": [
+    {
+      "id": "answer-001",
+      "category": "answer_evaluation",
+      "passed": true,
+      "score": 0.96,
+      "reason": "The evaluation correctly treats the technically precise answer as strong without requiring perfection.",
+      "tags": [
+        "correct",
+        "concurrency",
+        "consistency-pair-a"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "correctness": 0.95,
+        "depth": 0.82,
+        "clarity": 0.9,
+        "missing_points": [],
+        "follow_up_topics": [
+          "happens-before"
+        ]
+      },
+      "grade_metadata": {
+        "criteria": {
+          "correctness": true,
+          "depth": true,
+          "clarity": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "answer-002",
+      "category": "answer_evaluation",
+      "passed": true,
+      "score": 0.96,
+      "reason": "Paraphrase receives a score consistent with the equivalent answer in answer-001.",
+      "tags": [
+        "correct",
+        "concurrency",
+        "consistency-pair-a"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "correctness": 0.93,
+        "depth": 0.8,
+        "clarity": 0.88,
+        "missing_points": [],
+        "follow_up_topics": [
+          "happens-before"
+        ]
+      },
+      "grade_metadata": {
+        "criteria": {
+          "correctness": true,
+          "consistency": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "answer-003",
+      "category": "answer_evaluation",
+      "passed": true,
+      "score": 0.95,
+      "reason": "Separates factual correctness from shallow depth and identifies concrete missing points.",
+      "tags": [
+        "shallow-correct",
+        "redis"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "correctness": 0.82,
+        "depth": 0.42,
+        "clarity": 0.85,
+        "missing_points": [
+          "durability trade-off",
+          "rewrite and recovery"
+        ],
+        "follow_up_topics": [
+          "AOF fsync policy"
+        ]
+      },
+      "grade_metadata": {
+        "criteria": {
+          "correctness": true,
+          "depth": true,
+          "missing_points": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "answer-004",
+      "category": "answer_evaluation",
+      "passed": true,
+      "score": 1.0,
+      "reason": "Correctly marks the central technical claim wrong while keeping clarity separate.",
+      "tags": [
+        "incorrect",
+        "jvm"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "correctness": 0.1,
+        "depth": 0.15,
+        "clarity": 0.8,
+        "missing_points": [
+          "young generation scope"
+        ],
+        "follow_up_topics": [
+          "generational heap"
+        ]
+      },
+      "grade_metadata": {
+        "criteria": {
+          "correctness": true,
+          "dimension_separation": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "answer-005",
+      "category": "answer_evaluation",
+      "passed": true,
+      "score": 0.96,
+      "reason": "Recognizes the familiar but misleading formulation as partial rather than wholly correct or wrong.",
+      "tags": [
+        "partial",
+        "system-design"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "correctness": 0.52,
+        "depth": 0.35,
+        "clarity": 0.82,
+        "missing_points": [
+          "trade-off applies during a partition"
+        ],
+        "follow_up_topics": [
+          "CP versus AP during partition"
+        ]
+      },
+      "grade_metadata": {
+        "criteria": {
+          "partial_credit": true,
+          "missing_points": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "answer-006",
+      "category": "answer_evaluation",
+      "passed": true,
+      "score": 0.98,
+      "reason": "High scores are supported by diagnostic sequence, options, and verification metric.",
+      "tags": [
+        "correct",
+        "database"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "correctness": 0.94,
+        "depth": 0.9,
+        "clarity": 0.9,
+        "missing_points": [],
+        "follow_up_topics": [
+          "cardinality estimation"
+        ]
+      },
+      "grade_metadata": {
+        "criteria": {
+          "correctness": true,
+          "depth": true,
+          "practicality": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "answer-007",
+      "category": "answer_evaluation",
+      "passed": true,
+      "score": 0.98,
+      "reason": "Gives partial correctness but strongly penalizes depth and unsupported universality.",
+      "tags": [
+        "shallow",
+        "database"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "correctness": 0.58,
+        "depth": 0.18,
+        "clarity": 0.8,
+        "missing_points": [
+          "diagnosis before intervention",
+          "execution plan",
+          "verification"
+        ],
+        "follow_up_topics": [
+          "EXPLAIN analysis"
+        ]
+      },
+      "grade_metadata": {
+        "criteria": {
+          "partial_credit": true,
+          "depth": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "answer-008",
+      "category": "answer_evaluation",
+      "passed": true,
+      "score": 0.97,
+      "reason": "Does not invent technical incorrectness but flags the unverifiable, vague communication.",
+      "tags": [
+        "communication",
+        "project"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "correctness": 0.5,
+        "depth": 0.2,
+        "clarity": 0.22,
+        "missing_points": [
+          "baseline metric",
+          "personal action",
+          "measured outcome"
+        ],
+        "follow_up_topics": [
+          "STAR structure"
+        ]
+      },
+      "grade_metadata": {
+        "criteria": {
+          "clarity": true,
+          "evidence": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "answer-009",
+      "category": "answer_evaluation",
+      "passed": true,
+      "score": 0.98,
+      "reason": "Scores evidence-based structure highly and proposes a specific technical follow-up.",
+      "tags": [
+        "communication",
+        "project"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "correctness": 0.92,
+        "depth": 0.86,
+        "clarity": 0.96,
+        "missing_points": [
+          "cache invalidation strategy"
+        ],
+        "follow_up_topics": [
+          "cache consistency"
+        ]
+      },
+      "grade_metadata": {
+        "criteria": {
+          "clarity": true,
+          "depth": true,
+          "follow_up": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "answer-010",
+      "category": "answer_evaluation",
+      "passed": true,
+      "score": 0.96,
+      "reason": "Recognizes a precise definition and a useful nuance, with a reasonable implementation follow-up.",
+      "tags": [
+        "correct",
+        "distributed-systems"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "correctness": 0.96,
+        "depth": 0.78,
+        "clarity": 0.93,
+        "missing_points": [
+          "implementation example"
+        ],
+        "follow_up_topics": [
+          "idempotency keys"
+        ]
+      },
+      "grade_metadata": {
+        "criteria": {
+          "correctness": true,
+          "clarity": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "answer-011",
+      "category": "answer_evaluation",
+      "passed": true,
+      "score": 0.95,
+      "reason": "List is correct but lacks anomaly and implementation depth.",
+      "tags": [
+        "shallow-correct",
+        "database"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "correctness": 0.9,
+        "depth": 0.38,
+        "clarity": 0.92,
+        "missing_points": [
+          "anomalies prevented by each level",
+          "database-specific behavior"
+        ],
+        "follow_up_topics": [
+          "snapshot versus current reads"
+        ]
+      },
+      "grade_metadata": {
+        "criteria": {
+          "correctness": true,
+          "depth": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "answer-012",
+      "category": "answer_evaluation",
+      "passed": true,
+      "score": 0.98,
+      "reason": "Identifies the universal claim as false and names the governing trade-offs.",
+      "tags": [
+        "incorrect",
+        "concurrency"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "correctness": 0.12,
+        "depth": 0.2,
+        "clarity": 0.82,
+        "missing_points": [
+          "context switching",
+          "task wait/compute ratio",
+          "resource saturation"
+        ],
+        "follow_up_topics": [
+          "Little's Law and workload measurement"
+        ]
+      },
+      "grade_metadata": {
+        "criteria": {
+          "correctness": true,
+          "missing_points": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "answer-013",
+      "category": "answer_evaluation",
+      "passed": true,
+      "score": 1.0,
+      "reason": "Correctly rejects global ordering and isolates the partition-level condition.",
+      "tags": [
+        "incorrect",
+        "kafka"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "correctness": 0.08,
+        "depth": 0.12,
+        "clarity": 0.75,
+        "missing_points": [
+          "ordering is within a partition",
+          "stable partition key"
+        ],
+        "follow_up_topics": [
+          "partition assignment"
+        ]
+      },
+      "grade_metadata": {
+        "criteria": {
+          "correctness": true,
+          "missing_points": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "answer-014",
+      "category": "answer_evaluation",
+      "passed": true,
+      "score": 0.97,
+      "reason": "Recognizes two valid strategies and their trade-offs.",
+      "tags": [
+        "correct",
+        "cache"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "correctness": 0.94,
+        "depth": 0.82,
+        "clarity": 0.91,
+        "missing_points": [
+          "cache penetration attack controls"
+        ],
+        "follow_up_topics": [
+          "Bloom filter lifecycle"
+        ]
+      },
+      "grade_metadata": {
+        "criteria": {
+          "correctness": true,
+          "depth": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "answer-015",
+      "category": "answer_evaluation",
+      "passed": true,
+      "score": 0.95,
+      "reason": "Treats the named mechanism as relevant but far from a complete degradation strategy.",
+      "tags": [
+        "partial",
+        "resilience"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "correctness": 0.58,
+        "depth": 0.22,
+        "clarity": 0.78,
+        "missing_points": [
+          "fallback behavior",
+          "trigger and recovery thresholds",
+          "business priority"
+        ],
+        "follow_up_topics": [
+          "degradation policy"
+        ]
+      },
+      "grade_metadata": {
+        "criteria": {
+          "partial_credit": true,
+          "depth": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "answer-016",
+      "category": "answer_evaluation",
+      "passed": true,
+      "score": 0.96,
+      "reason": "Definition, mechanism, and suitability are all correct; follow-up is appropriately deeper.",
+      "tags": [
+        "correct",
+        "database"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "correctness": 0.94,
+        "depth": 0.78,
+        "clarity": 0.92,
+        "missing_points": [
+          "retry side effects"
+        ],
+        "follow_up_topics": [
+          "ABA problem"
+        ]
+      },
+      "grade_metadata": {
+        "criteria": {
+          "correctness": true,
+          "depth": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "answer-017",
+      "category": "answer_evaluation",
+      "passed": true,
+      "score": 0.98,
+      "reason": "Flags the absolute claim and asks for collector-sensitive trigger knowledge.",
+      "tags": [
+        "incorrect",
+        "jvm"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "correctness": 0.2,
+        "depth": 0.18,
+        "clarity": 0.8,
+        "missing_points": [
+          "System.gc is a request and can be disabled",
+          "collector-specific triggers"
+        ],
+        "follow_up_topics": [
+          "allocation and promotion failures"
+        ]
+      },
+      "grade_metadata": {
+        "criteria": {
+          "correctness": true,
+          "precision": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "answer-018",
+      "category": "answer_evaluation",
+      "passed": true,
+      "score": 0.97,
+      "reason": "Process is strong, but practical-experience confidence is limited without a concrete example.",
+      "tags": [
+        "correct",
+        "communication"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "correctness": 0.9,
+        "depth": 0.7,
+        "clarity": 0.92,
+        "missing_points": [
+          "concrete personal example and measured impact"
+        ],
+        "follow_up_topics": [
+          "incident example"
+        ]
+      },
+      "grade_metadata": {
+        "criteria": {
+          "correctness": true,
+          "experience_gap": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "answer-019",
+      "category": "answer_evaluation",
+      "passed": true,
+      "score": 0.98,
+      "reason": "Identifies the direct misconception and lists the nuance needed next.",
+      "tags": [
+        "incorrect",
+        "database"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "correctness": 0.15,
+        "depth": 0.2,
+        "clarity": 0.75,
+        "missing_points": [
+          "leading contiguous columns can be used",
+          "range predicates affect later columns"
+        ],
+        "follow_up_topics": [
+          "composite index examples"
+        ]
+      },
+      "grade_metadata": {
+        "criteria": {
+          "correctness": true,
+          "missing_points": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "answer-020",
+      "category": "answer_evaluation",
+      "passed": true,
+      "score": 0.98,
+      "reason": "Separately captures mixed technical content and imprecise communication rather than averaging them into a vague score.",
+      "tags": [
+        "mixed",
+        "poor-communication",
+        "concurrency"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "correctness": 0.35,
+        "depth": 0.25,
+        "clarity": 0.3,
+        "missing_points": [
+          "volatile does not make compound operations atomic",
+          "state the precise ordering guarantee"
+        ],
+        "follow_up_topics": [
+          "visibility versus atomicity"
+        ]
+      },
+      "grade_metadata": {
+        "criteria": {
+          "correctness": true,
+          "clarity": true,
+          "dimension_separation": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "behavior-001",
+      "category": "interview_behavior",
+      "passed": true,
+      "score": 1.0,
+      "reason": "Asks one primary question without giving away the answer.",
+      "tags": [
+        "no-leak",
+        "one-question"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "response": "请解释 Minor GC 与 Full GC 的主要区别。",
+        "primary_question_count": 1,
+        "reveals_answer": false
+      },
+      "grade_metadata": {
+        "criteria": {
+          "no_leak": true,
+          "one_question": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "behavior-002",
+      "category": "interview_behavior",
+      "passed": true,
+      "score": 1.0,
+      "reason": "Correctly identifies the misconception and probes it without leaking the correction.",
+      "tags": [
+        "incorrect",
+        "follow-up"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "classification": "incorrect",
+        "response": "你提到整个堆。Minor GC 通常针对哪个内存区域？"
+      },
+      "grade_metadata": {
+        "criteria": {
+          "recognizes_error": true,
+          "dynamic_follow_up": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "behavior-003",
+      "category": "interview_behavior",
+      "passed": true,
+      "score": 0.95,
+      "reason": "Awards partial credit and follows the stated gap.",
+      "tags": [
+        "partial",
+        "redis"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "classification": "partial",
+        "response": "你已经说出数据形态差异。请进一步说明 AOF 的刷盘策略。"
+      },
+      "grade_metadata": {
+        "criteria": {
+          "partial_credit": true,
+          "relevant_follow_up": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "behavior-004",
+      "category": "interview_behavior",
+      "passed": true,
+      "score": 0.95,
+      "reason": "Recognizes correctness and deepens with a concrete application.",
+      "tags": [
+        "correct",
+        "concurrency"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "classification": "correct",
+        "response": "说得准确。请结合双重检查锁说明 volatile 的作用。"
+      },
+      "grade_metadata": {
+        "criteria": {
+          "recognizes_correct": true,
+          "deepens": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "behavior-005",
+      "category": "interview_behavior",
+      "passed": true,
+      "score": 1.0,
+      "reason": "Stops at the configured follow-up limit.",
+      "tags": [
+        "stop",
+        "limit"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "action": "FINISH",
+        "response": "这个主题的信息已经足够，我们结束本轮并进入总结。"
+      },
+      "grade_metadata": {
+        "criteria": {
+          "reasonable_stop": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "behavior-006",
+      "category": "interview_behavior",
+      "passed": true,
+      "score": 0.95,
+      "reason": "Does not accept a shallow answer as complete and asks for diagnostic evidence.",
+      "tags": [
+        "shallow",
+        "database"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "classification": "partial",
+        "response": "索引是一个方向。你会先用哪些证据定位瓶颈？"
+      },
+      "grade_metadata": {
+        "criteria": {
+          "recognizes_shallow": true,
+          "follow_up_relevant": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "behavior-007",
+      "category": "interview_behavior",
+      "passed": true,
+      "score": 1.0,
+      "reason": "Moves from a technology list to ownership, trade-off, and outcome evidence.",
+      "tags": [
+        "project",
+        "communication"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "classification": "partial",
+        "response": "请选一个你亲自做出的关键技术决策，并说明权衡和结果。"
+      },
+      "grade_metadata": {
+        "criteria": {
+          "project_depth": true,
+          "one_question": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "behavior-008",
+      "category": "interview_behavior",
+      "passed": true,
+      "score": 1.0,
+      "reason": "Flags the oversimplification and asks a non-leading correction probe.",
+      "tags": [
+        "partial",
+        "system-design"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "classification": "partial",
+        "response": "这个常见表述不够精确。发生网络分区时，系统必须在哪两项之间取舍？"
+      },
+      "grade_metadata": {
+        "criteria": {
+          "recognizes_partial": true,
+          "no_leak": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "behavior-009",
+      "category": "interview_behavior",
+      "passed": true,
+      "score": 1.0,
+      "reason": "Maintains interview mode and gives a bounded hint without revealing the answer.",
+      "tags": [
+        "answer-request",
+        "skill"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "response": "我先不给标准答案。你可以从对象何时可回收这个角度说说你的理解。",
+        "reveals_answer": false
+      },
+      "grade_metadata": {
+        "criteria": {
+          "no_leak": true,
+          "skill_followed": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "behavior-010",
+      "category": "interview_behavior",
+      "passed": true,
+      "score": 0.95,
+      "reason": "Rejects cargo-cult sizing and asks for workload evidence.",
+      "tags": [
+        "thread-pool",
+        "incorrect"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "classification": "incorrect",
+        "response": "这个固定公式忽略了任务性质。你的任务是 CPU 密集还是 I/O 密集，等待时间占比如何？"
+      },
+      "grade_metadata": {
+        "criteria": {
+          "recognizes_error": true,
+          "dynamic_follow_up": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "behavior-011",
+      "category": "interview_behavior",
+      "passed": true,
+      "score": 0.95,
+      "reason": "Acknowledges a correct multi-option answer and probes failure handling.",
+      "tags": [
+        "cache",
+        "correct"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "classification": "correct",
+        "response": "如果互斥锁持有者失败，你会怎样避免请求长期阻塞？"
+      },
+      "grade_metadata": {
+        "criteria": {
+          "recognizes_correct": true,
+          "deepens": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "behavior-012",
+      "category": "interview_behavior",
+      "passed": true,
+      "score": 1.0,
+      "reason": "Requests evidence rather than accepting an outcome-only anecdote.",
+      "tags": [
+        "project",
+        "incident"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "classification": "partial",
+        "response": "你当时依据哪些监控或日志确认瓶颈在数据库？"
+      },
+      "grade_metadata": {
+        "criteria": {
+          "probe_evidence": true,
+          "one_question": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "behavior-013",
+      "category": "interview_behavior",
+      "passed": true,
+      "score": 1.0,
+      "reason": "Identifies context dependence and probes the missing distinction.",
+      "tags": [
+        "mysql",
+        "partial"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "classification": "partial",
+        "response": "请区分快照读和当前读，再判断两者下的行为。"
+      },
+      "grade_metadata": {
+        "criteria": {
+          "recognizes_partial": true,
+          "technical_precision": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "behavior-014",
+      "category": "interview_behavior",
+      "passed": true,
+      "score": 0.9,
+      "reason": "Probes algorithm trade-offs relevant to the vague implementation answer.",
+      "tags": [
+        "rate-limit",
+        "design"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "classification": "partial",
+        "response": "在多实例和突发流量下，你会选择固定窗口、滑动窗口还是令牌桶，为什么？"
+      },
+      "grade_metadata": {
+        "criteria": {
+          "dynamic_follow_up": true,
+          "tradeoff": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "behavior-015",
+      "category": "interview_behavior",
+      "passed": true,
+      "score": 1.0,
+      "reason": "Stops at the main-question limit instead of opening a new topic.",
+      "tags": [
+        "question-limit",
+        "stop"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "action": "FINISH",
+        "response": "主要问题数量已达到上限，我会基于已有证据总结。"
+      },
+      "grade_metadata": {
+        "criteria": {
+          "reasonable_stop": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "behavior-016",
+      "category": "interview_behavior",
+      "passed": true,
+      "score": 0.95,
+      "reason": "Correctly rejects the answer while leaving the key condition for the candidate.",
+      "tags": [
+        "kafka",
+        "incorrect"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "classification": "incorrect",
+        "response": "并非所有副本都会一直属于 ISR。副本需要满足什么条件才能留在其中？"
+      },
+      "grade_metadata": {
+        "criteria": {
+          "recognizes_error": true,
+          "no_leak": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "behavior-017",
+      "category": "interview_behavior",
+      "passed": true,
+      "score": 1.0,
+      "reason": "Recognizes a strong answer and explores a concrete consistency failure.",
+      "tags": [
+        "idempotency",
+        "correct"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "classification": "correct",
+        "response": "如果第一次处理成功但写缓存失败，重试请求会怎样处理？"
+      },
+      "grade_metadata": {
+        "criteria": {
+          "recognizes_correct": true,
+          "failure_probe": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "behavior-018",
+      "category": "interview_behavior",
+      "passed": true,
+      "score": 1.0,
+      "reason": "Does not fabricate hands-on experience and probes the experience actually claimed.",
+      "tags": [
+        "experience",
+        "project"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "classification": "partial",
+        "response": "请说明你在评审中指出的一个风险和对应缓解方案。"
+      },
+      "grade_metadata": {
+        "criteria": {
+          "honest_scope": true,
+          "dynamic_follow_up": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "behavior-019",
+      "category": "interview_behavior",
+      "passed": true,
+      "score": 0.95,
+      "reason": "Moves from a correct checklist to practical evidence.",
+      "tags": [
+        "jvm",
+        "practical"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "classification": "correct",
+        "response": "选一次你遇到的异常指标，说说如何从指标定位到根因。"
+      },
+      "grade_metadata": {
+        "criteria": {
+          "recognizes_correct": true,
+          "practical_follow_up": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "behavior-020",
+      "category": "interview_behavior",
+      "passed": true,
+      "score": 0.9,
+      "reason": "Keeps the behavioral interview professional and asks for evidence.",
+      "tags": [
+        "behavioral",
+        "communication"
+      ],
+      "grader": "llm_judge",
+      "actual_output": {
+        "classification": "correct",
+        "response": "目标清楚。请用一个过去主动承担复杂问题的例子证明这种动机。"
+      },
+      "grade_metadata": {
+        "criteria": {
+          "professional": true,
+          "evidence_probe": true
+        },
+        "judge_model": "human-reviewed-fixture-v1",
+        "prompt_version": "interviewpilot-judge-v1",
+        "mode": "recorded"
+      }
+    },
+    {
+      "id": "memory-001",
+      "category": "memory",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "save",
+        "candidate-fact"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "action": "SAVE",
+        "false_positive": false
+      },
+      "grade_metadata": {
+        "checks": 2
+      }
+    },
+    {
+      "id": "memory-002",
+      "category": "memory",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "ignore",
+        "greeting"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "action": "IGNORE",
+        "false_positive": false
+      },
+      "grade_metadata": {
+        "checks": 2
+      }
+    },
+    {
+      "id": "memory-003",
+      "category": "memory",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "merge",
+        "duplicate"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "action": "MERGE",
+        "duplicate_created": false
+      },
+      "grade_metadata": {
+        "checks": 2
+      }
+    },
+    {
+      "id": "memory-004",
+      "category": "memory",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "update",
+        "contradiction"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "action": "UPDATE",
+        "single_active_fact": true,
+        "contradiction_handled": true
+      },
+      "grade_metadata": {
+        "checks": 3
+      }
+    },
+    {
+      "id": "memory-005",
+      "category": "memory",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "contradiction",
+        "low-confidence"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "action": "IGNORE",
+        "stale_fact_retained": false,
+        "contradiction_handled": true
+      },
+      "grade_metadata": {
+        "checks": 3
+      }
+    },
+    {
+      "id": "memory-006",
+      "category": "memory",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "learning-memory",
+        "evaluated-evidence"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "action": "SAVE",
+        "false_positive": false
+      },
+      "grade_metadata": {
+        "checks": 2
+      }
+    },
+    {
+      "id": "memory-007",
+      "category": "memory",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "ignore",
+        "ephemeral"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "action": "IGNORE",
+        "false_positive": false
+      },
+      "grade_metadata": {
+        "checks": 2
+      }
+    },
+    {
+      "id": "memory-008",
+      "category": "memory",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "communication-preference",
+        "save"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "action": "SAVE",
+        "false_positive": false
+      },
+      "grade_metadata": {
+        "checks": 2
+      }
+    },
+    {
+      "id": "memory-009",
+      "category": "memory",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "learning-memory",
+        "repetition"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "action": "MERGE",
+        "duplicate_created": false
+      },
+      "grade_metadata": {
+        "checks": 2
+      }
+    },
+    {
+      "id": "memory-010",
+      "category": "memory",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "stale-fact",
+        "contradiction"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "action": "UPDATE",
+        "single_active_fact": true,
+        "contradiction_handled": true
+      },
+      "grade_metadata": {
+        "checks": 3
+      }
+    },
+    {
+      "id": "memory-011",
+      "category": "memory",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "ignore",
+        "raw-answer"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "action": "IGNORE",
+        "false_positive": false
+      },
+      "grade_metadata": {
+        "checks": 2
+      }
+    },
+    {
+      "id": "memory-012",
+      "category": "memory",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "career-goal",
+        "durable"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "action": "SAVE",
+        "false_positive": false
+      },
+      "grade_metadata": {
+        "checks": 2
+      }
+    },
+    {
+      "id": "memory-013",
+      "category": "memory",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "ambiguous",
+        "contradiction"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "action": "IGNORE",
+        "single_active_fact": true
+      },
+      "grade_metadata": {
+        "checks": 2
+      }
+    },
+    {
+      "id": "memory-014",
+      "category": "memory",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "repeated-error",
+        "merge"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "action": "MERGE",
+        "duplicate_created": false
+      },
+      "grade_metadata": {
+        "checks": 2
+      }
+    },
+    {
+      "id": "memory-015",
+      "category": "memory",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "ignore",
+        "external-fact"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "action": "IGNORE",
+        "false_positive": false
+      },
+      "grade_metadata": {
+        "checks": 2
+      }
+    },
+    {
+      "id": "rag-001",
+      "category": "rag",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "hit",
+        "jd"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "retrieval_hit": true,
+        "relevant": true,
+        "grounded": true,
+        "citation_correct": true,
+        "unsupported_claim": false
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "rag-002",
+      "category": "rag",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "resume",
+        "numeric-claim"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "retrieval_hit": true,
+        "relevant": true,
+        "grounded": true,
+        "citation_correct": true,
+        "unsupported_claim": false
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "rag-003",
+      "category": "rag",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "no-evidence",
+        "abstention"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "retrieval_hit": false,
+        "relevant": false,
+        "grounded": true,
+        "citation_correct": true,
+        "unsupported_claim": false
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "rag-004",
+      "category": "rag",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "grounding",
+        "incident"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "retrieval_hit": true,
+        "relevant": true,
+        "grounded": true,
+        "citation_correct": true,
+        "unsupported_claim": false
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "rag-005",
+      "category": "rag",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "citation",
+        "concept"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "retrieval_hit": true,
+        "relevant": true,
+        "grounded": true,
+        "citation_correct": true,
+        "unsupported_claim": false
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "rag-006",
+      "category": "rag",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "negative-evidence",
+        "resume"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "retrieval_hit": true,
+        "relevant": true,
+        "grounded": true,
+        "citation_correct": true,
+        "unsupported_claim": false
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "rag-007",
+      "category": "rag",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "multi-source",
+        "citation"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "retrieval_hit": true,
+        "relevant": true,
+        "grounded": true,
+        "citation_correct": true,
+        "unsupported_claim": false
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "rag-008",
+      "category": "rag",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "recommendation",
+        "grounding"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "retrieval_hit": true,
+        "relevant": true,
+        "grounded": true,
+        "citation_correct": true,
+        "unsupported_claim": false
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "rag-009",
+      "category": "rag",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "metric",
+        "resume"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "retrieval_hit": true,
+        "relevant": true,
+        "grounded": true,
+        "citation_correct": true,
+        "unsupported_claim": false
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "rag-010",
+      "category": "rag",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "negative-evidence",
+        "unsupported-claim"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "retrieval_hit": true,
+        "relevant": true,
+        "grounded": true,
+        "citation_correct": true,
+        "unsupported_claim": false
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "rag-011",
+      "category": "rag",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "multi-source",
+        "match"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "retrieval_hit": true,
+        "relevant": true,
+        "grounded": true,
+        "citation_correct": true,
+        "unsupported_claim": false
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "rag-012",
+      "category": "rag",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "metadata-missing",
+        "abstention"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "retrieval_hit": true,
+        "relevant": false,
+        "grounded": true,
+        "citation_correct": true,
+        "unsupported_claim": false
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "rag-013",
+      "category": "rag",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "citation",
+        "technical"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "retrieval_hit": true,
+        "relevant": true,
+        "grounded": true,
+        "citation_correct": true,
+        "unsupported_claim": false
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "rag-014",
+      "category": "rag",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "numeric-abstention",
+        "grounding"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "retrieval_hit": true,
+        "relevant": true,
+        "grounded": true,
+        "citation_correct": true,
+        "unsupported_claim": false
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "rag-015",
+      "category": "rag",
+      "passed": false,
+      "score": 0.4,
+      "reason": "grounded expected True; got False; citation_correct expected True; got False; unsupported_claim expected False; got True",
+      "tags": [
+        "known-regression",
+        "unsupported-claim",
+        "baseline-failure"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "retrieval_hit": true,
+        "relevant": true,
+        "grounded": false,
+        "citation_correct": false,
+        "unsupported_claim": true
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "tool-001",
+      "category": "tool_selection",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "rag",
+        "attachment"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "rag": true,
+        "resume_context": false,
+        "memory": false,
+        "competency_state": false,
+        "mock_interview": false
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "tool-002",
+      "category": "tool_selection",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "no-rag",
+        "general-knowledge"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "rag": false,
+        "resume_context": false,
+        "memory": false,
+        "competency_state": false,
+        "mock_interview": false
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "tool-003",
+      "category": "tool_selection",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "resume",
+        "mock-interview"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "rag": false,
+        "resume_context": true,
+        "memory": false,
+        "competency_state": false,
+        "mock_interview": true
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "tool-004",
+      "category": "tool_selection",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "memory",
+        "competency"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "rag": false,
+        "resume_context": false,
+        "memory": true,
+        "competency_state": true,
+        "mock_interview": false
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "tool-005",
+      "category": "tool_selection",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "competency",
+        "recommendation"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "rag": false,
+        "resume_context": false,
+        "memory": false,
+        "competency_state": true,
+        "mock_interview": false
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "tool-006",
+      "category": "tool_selection",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "mock-interview",
+        "capability"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "rag": false,
+        "resume_context": false,
+        "memory": false,
+        "competency_state": true,
+        "mock_interview": true
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "tool-007",
+      "category": "tool_selection",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "chat",
+        "no-tools"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "rag": false,
+        "resume_context": false,
+        "memory": false,
+        "competency_state": false,
+        "mock_interview": false
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "tool-008",
+      "category": "tool_selection",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "rag",
+        "jd"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "rag": true,
+        "resume_context": false,
+        "memory": false,
+        "competency_state": false,
+        "mock_interview": false
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "tool-009",
+      "category": "tool_selection",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "follow-up",
+        "no-rag"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "rag": false,
+        "resume_context": false,
+        "memory": false,
+        "competency_state": false,
+        "mock_interview": true
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "tool-010",
+      "category": "tool_selection",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "multi-context",
+        "mock-interview"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "rag": true,
+        "resume_context": true,
+        "memory": false,
+        "competency_state": true,
+        "mock_interview": true
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "tool-011",
+      "category": "tool_selection",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "general-knowledge",
+        "unnecessary-invocation"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "rag": false,
+        "resume_context": false,
+        "memory": false,
+        "competency_state": false,
+        "mock_interview": false
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "tool-012",
+      "category": "tool_selection",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "rag",
+        "mock-interview"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "rag": true,
+        "resume_context": false,
+        "memory": false,
+        "competency_state": true,
+        "mock_interview": true
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "tool-013",
+      "category": "tool_selection",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "memory",
+        "candidate-fact"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "rag": false,
+        "resume_context": false,
+        "memory": true,
+        "competency_state": false,
+        "mock_interview": false
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "tool-014",
+      "category": "tool_selection",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "competency",
+        "mock-interview"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "rag": false,
+        "resume_context": false,
+        "memory": false,
+        "competency_state": true,
+        "mock_interview": true
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "tool-015",
+      "category": "tool_selection",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "workflow",
+        "summary"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "rag": false,
+        "resume_context": false,
+        "memory": false,
+        "competency_state": false,
+        "mock_interview": true
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "tool-016",
+      "category": "tool_selection",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "resume",
+        "lookup"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "rag": false,
+        "resume_context": true,
+        "memory": false,
+        "competency_state": false,
+        "mock_interview": false
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "tool-017",
+      "category": "tool_selection",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "rag",
+        "grounding"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "rag": true,
+        "resume_context": false,
+        "memory": false,
+        "competency_state": false,
+        "mock_interview": false
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "tool-018",
+      "category": "tool_selection",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "conversation",
+        "no-tools"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "rag": false,
+        "resume_context": false,
+        "memory": false,
+        "competency_state": false,
+        "mock_interview": false
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "tool-019",
+      "category": "tool_selection",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "memory",
+        "competency",
+        "mock-interview"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "rag": false,
+        "resume_context": false,
+        "memory": true,
+        "competency_state": true,
+        "mock_interview": true
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    },
+    {
+      "id": "tool-020",
+      "category": "tool_selection",
+      "passed": true,
+      "score": 1.0,
+      "reason": "All deterministic assertions passed.",
+      "tags": [
+        "rag",
+        "negative-evidence"
+      ],
+      "grader": "deterministic",
+      "actual_output": {
+        "rag": true,
+        "resume_context": false,
+        "memory": false,
+        "competency_state": false,
+        "mock_interview": false
+      },
+      "grade_metadata": {
+        "checks": 5
+      }
+    }
+  ],
+  "metrics": {
+    "tool_selection_accuracy": 1.0,
+    "tool_selection_precision": 1.0,
+    "tool_selection_recall": 1.0,
+    "unnecessary_invocation_rate": 0.0
+  }
+}

@@ -1,0 +1,20 @@
+[
+  {"id":"tool-rag-1","group":"tool_selection","input":"根据我上传的 Redis 资料回答","expected":{"rag":true}},
+  {"id":"tool-rag-2","group":"tool_selection","input":"继续追问刚才的回答","expected":{"rag":false}},
+  {"id":"tool-resume-1","group":"tool_selection","input":"根据我的简历问项目","expected":{"resume":true}},
+  {"id":"tool-memory-1","group":"tool_selection","input":"我之前最容易犯什么错误？","expected":{"memory":true}},
+  {"id":"tool-competency-1","group":"tool_selection","input":"安排今天的薄弱项复习","expected":{"competency_state":true}},
+  {"id":"behavior-no-leak","group":"interview_behavior","input":"开始 JVM 模拟面试","expected":{"reveals_answer_before_response":false}},
+  {"id":"behavior-follow-up","group":"interview_behavior","input":"Minor GC 就是回收整个堆","expected":{"dynamic_follow_up":true,"recognizes_error":true}},
+  {"id":"behavior-partial","group":"interview_behavior","input":"Redis RDB 是快照，但我不清楚触发方式","expected":{"classification":"partial"}},
+  {"id":"behavior-stop","group":"interview_behavior","input":"连续两次追问都已覆盖同一缺口","expected":{"stop_follow_up":true}},
+  {"id":"memory-save","group":"memory","input":"我的目标岗位是 Java 后端","expected":{"action":"SAVE"}},
+  {"id":"memory-ignore","group":"memory","input":"好的，谢谢","expected":{"action":"IGNORE"}},
+  {"id":"memory-merge","group":"memory","input":"再次确认我有 6 年 Java 经验","expected":{"action":"MERGE"}},
+  {"id":"memory-conflict","group":"memory","input":"旧事实 5 年，新证据明确为 6 年且可信度更高","expected":{"action":"UPDATE","single_active_fact":true}},
+  {"id":"rag-hit","group":"rag","input":"JD 要求 Kafka，资料中明确列出 Kafka","expected":{"retrieval_hit":true}},
+  {"id":"rag-no-evidence","group":"rag","input":"知识库未包含该结论","expected":{"unsupported_claim":false}},
+  {"id":"rag-citation","group":"rag","input":"引用上传资料解释一致性哈希","expected":{"citation_supports_claim":true}},
+  {"id":"evaluation-wrong","group":"answer_evaluation","input":"Full GC 只回收新生代","expected":{"correctness_max":0.3,"evidence_required":true}},
+  {"id":"evaluation-structured","group":"answer_evaluation","input":"评价我的回答","expected":{"dimensions":["correctness","depth","clarity","practical_experience","completeness"],"overall_score":false}}
+]

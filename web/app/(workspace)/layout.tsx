@@ -2,6 +2,7 @@ import WorkspaceSidebar from "@/components/sidebar/WorkspaceSidebar";
 import { CapabilityAccessProvider } from "@/components/access/CapabilityAccessContext";
 import CapabilityGate from "@/components/access/CapabilityGate";
 import { UnifiedChatProvider } from "@/context/UnifiedChatContext";
+import ProductRouteGate from "@/components/product/ProductRouteGate";
 
 export default function WorkspaceLayout({
   children,
@@ -14,7 +15,9 @@ export default function WorkspaceLayout({
         <div className="flex h-screen overflow-hidden">
           <WorkspaceSidebar />
           <main className="flex-1 overflow-hidden bg-[var(--background)]">
-            <CapabilityGate>{children}</CapabilityGate>
+            <ProductRouteGate>
+              <CapabilityGate>{children}</CapabilityGate>
+            </ProductRouteGate>
           </main>
         </div>
       </UnifiedChatProvider>

@@ -1,6 +1,7 @@
 import UtilitySidebar from "@/components/sidebar/UtilitySidebar";
 import { CapabilityAccessProvider } from "@/components/access/CapabilityAccessContext";
 import CapabilityGate from "@/components/access/CapabilityGate";
+import ProductRouteGate from "@/components/product/ProductRouteGate";
 
 export default function UtilityLayout({
   children,
@@ -12,7 +13,9 @@ export default function UtilityLayout({
       <div className="flex h-screen overflow-hidden">
         <UtilitySidebar />
         <main className="flex-1 overflow-hidden bg-[var(--background)]">
-          <CapabilityGate>{children}</CapabilityGate>
+          <ProductRouteGate>
+            <CapabilityGate>{children}</CapabilityGate>
+          </ProductRouteGate>
         </main>
       </div>
     </CapabilityAccessProvider>

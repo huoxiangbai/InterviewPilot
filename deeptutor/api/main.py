@@ -314,6 +314,7 @@ from deeptutor.api.routers import (
     co_writer,
     dashboard,
     imports,
+    interview,
     knowledge,
     mastery_path,
     mcp_settings,
@@ -366,6 +367,12 @@ app.include_router(
     knowledge.router, prefix="/api/v1/knowledge", tags=["knowledge"], dependencies=_auth
 )
 app.include_router(imports.router, prefix="/api/v1/imports", tags=["imports"], dependencies=_auth)
+app.include_router(
+    interview.router,
+    prefix="/api/v1/interview",
+    tags=["interview"],
+    dependencies=_auth,
+)
 app.include_router(
     dashboard.router, prefix="/api/v1/dashboard", tags=["dashboard"], dependencies=_auth
 )

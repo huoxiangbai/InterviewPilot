@@ -14,6 +14,7 @@ from deeptutor.agents.research.request_config import (
     DeepResearchRequestConfig,
     validate_research_request_config,
 )
+from deeptutor.interview.request_config import MockInterviewRequestConfig
 
 _RUNTIME_ONLY_KEYS = {
     "_persist_user_message",
@@ -121,6 +122,12 @@ def validate_visualize_request_config(
     return _validate_model(VisualizeRequestConfig, raw_config, label="visualize")
 
 
+def validate_mock_interview_request_config(
+    raw_config: dict[str, Any] | None,
+) -> MockInterviewRequestConfig:
+    return _validate_model(MockInterviewRequestConfig, raw_config, label="mock interview")
+
+
 def build_request_schema(model_type: type[BaseModel]) -> dict[str, Any]:
     return model_type.model_json_schema(mode="validation")
 
@@ -132,6 +139,7 @@ CAPABILITY_CONFIG_VALIDATORS: dict[str, Callable[[dict[str, Any] | None], Any]] 
     "deep_research": validate_research_request_config,
     "math_animator": validate_math_animator_request_config,
     "visualize": validate_visualize_request_config,
+    "mock_interview": validate_mock_interview_request_config,
 }
 
 CAPABILITY_REQUEST_SCHEMAS: dict[str, dict[str, Any]] = {
@@ -141,6 +149,7 @@ CAPABILITY_REQUEST_SCHEMAS: dict[str, dict[str, Any]] = {
     "deep_research": build_request_schema(DeepResearchRequestConfig),
     "math_animator": build_request_schema(MathAnimatorRequestConfig),
     "visualize": build_request_schema(VisualizeRequestConfig),
+    "mock_interview": build_request_schema(MockInterviewRequestConfig),
 }
 
 
@@ -167,6 +176,7 @@ __all__ = [
     "DeepQuestionRequestConfig",
     "DeepSolveRequestConfig",
     "VisualizeRequestConfig",
+    "MockInterviewRequestConfig",
     "build_request_schema",
     "get_capability_request_schema",
     "validate_capability_config",
@@ -174,4 +184,5 @@ __all__ = [
     "validate_deep_question_request_config",
     "validate_deep_solve_request_config",
     "validate_visualize_request_config",
+    "validate_mock_interview_request_config",
 ]
